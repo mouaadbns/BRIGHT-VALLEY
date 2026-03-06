@@ -1,0 +1,4338 @@
+ScreenManager:
+    SplashScreen:
+    InfoScreen:
+    MainScreen:
+    InformationsScreen:
+    AccEditScreen:
+        
+    AboutScreen:
+        name: "AboutScreen"
+
+
+    L1:
+        name: "L1"
+    L2:
+        name: "L2"
+    L3:
+        name: "L3"
+    L4:
+        name: "L4"
+
+    Cm1:
+        name: "Cm1"
+    Cm2:
+        name: "Cm2"
+    Cm3:
+        name: "Cm3"
+    Cm4:
+        name: "Cm4"
+
+    Ct1:
+        name: "Ct1"
+    Ct2:
+        name: "Ct2"
+    Ct3:
+        name: "Ct3"
+    Ct4:
+        name: "Ct4"
+
+    Cr1:
+        name: "Cr1"
+    Cr2:
+        name: "Cr2"
+    Cr3:
+        name: "Cr3"
+    Cr4:
+        name: "Cr4"
+
+<QuizQuestion>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: self.minimum_height
+    spacing: "10dp"
+    padding: "15dp"
+    md_bg_color: 0.96, 0.96, 0.96, 1
+    radius: [10]
+
+    MDLabel:
+        text: root.question_text
+        font_name: "assets/AS.ttf"
+        halign: "center"
+        theme_text_color: "Primary"
+        size_hint_y: None
+        height: self.texture_size[1] + dp(10)
+
+
+    MDBoxLayout:
+        id: options_box
+        orientation: "vertical"
+        spacing: "10dp"
+        adaptive_height: True
+        size_hint_y: None
+        height: self.minimum_height
+        pos_hint: {"center_x": 0.5}
+
+        MDRectangleFlatButton:
+            text: root.options[0][0] if root.options else ""
+            font_name: "assets/AS.ttf"
+            size_hint_x: None
+            width: dp(220)
+            pos_hint: {"center_x": 0.5}
+            md_bg_color: root.get_color(0)
+            on_release: root.select_option(0)
+
+        MDRectangleFlatButton:
+            text: root.options[1][0] if root.options else ""
+            font_name: "assets/AS.ttf"
+            size_hint_x: None
+            width: dp(220)
+            pos_hint: {"center_x": 0.5}
+            md_bg_color: root.get_color(1)
+            on_release: root.select_option(1)
+
+        MDRectangleFlatButton:
+            text: root.options[2][0] if root.options else ""
+            font_name: "assets/AS.ttf"
+            size_hint_x: None
+            width: dp(220)
+            pos_hint: {"center_x": 0.5}
+            md_bg_color: root.get_color(2)
+            on_release: root.select_option(2)
+
+    
+
+
+<SplashScreen>:
+    name: "splash"
+    md_bg_color: 46/255, 144/255, 236/255, 1
+
+    Image:
+        source: "assets/mainlogo.png"
+        size_hint: None, None
+        size: dp(220), dp(220)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+    MDBoxLayout:
+        orientation: "horizontal"
+        size_hint: None, None
+        size: dp(180), dp(80)
+        spacing: dp(40)
+        pos_hint: {"center_x": 0.5, "y": 0.05}
+
+        Image:
+            source: "assets/ESlogo.png"
+            size_hint: None, None
+            size: dp(70), dp(70)
+
+        Image:
+            source: "assets/LVlogo.png"
+            size_hint: None, None
+            size: dp(70), dp(70)
+
+
+<InfoScreen>:
+    name: "info"
+    md_bg_color: 1, 1, 1, 1
+    #:import dp kivy.metrics.dp
+
+    AnchorLayout:
+        # center the whole row on the screen (change center_y as needed)
+        anchor_x: "left"      # stick horizontally to the left
+        anchor_y: "top"       # optional (top of screen)
+        padding: dp(1)
+
+        MDBoxLayout:
+            id: row
+            orientation: "horizontal"
+            size_hint: None, None
+            # compute width from children widths and give some gap (dp(4))
+            width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+            height: max(label1.texture_size[1], label2.texture_size[1])
+            spacing: dp(0)
+
+            MDLabel:
+                id: label1
+                text: "WELCOME"
+                theme_text_color: "Custom"
+                text_color: 0.18, 0.56, 0.93, 1
+                font_style: "H4"
+                font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+
+            MDLabel:
+                id: label2
+                text: "to Bright Valley"
+                theme_text_color: "Custom"
+                text_color: 1, 0.84, 0, 1
+                font_style: "H6"
+                font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+                pos_hint: {"center_y": 0.4}  # ⬆ raises label2 a bit
+
+
+
+    
+
+    Image:
+        source: "assets/p1.png"
+        pos_hint: {"center_x": 0.3, "center_y": 0.68}
+        size_hint: None, None
+        size: dp(250), dp(250)
+
+    MDLabel:
+        text: 'Empowering you to grow confidence communication,and leadership'
+        pos_hint: {"center_x": 0.52, "center_y": 0.4}
+        bold: True
+
+    MDFillRoundFlatButton:
+        text: "Get Started"
+        pos_hint: {"center_x": 0.5, "center_y": 0.1}
+        md_bg_color: 0.18, 0.56, 0.93, 1
+        text_color: 1, 1, 1, 1
+        on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+
+
+<InformationsScreen>:
+    name: "informations"
+    md_bg_color: 1, 1, 1, 1
+
+    #:import dp kivy.metrics.dp
+
+    AnchorLayout:
+        # center the whole row on the screen (change center_y as needed)
+        anchor_x: "left"      # stick horizontally to the left
+        anchor_y: "top"       # optional (top of screen)
+        padding: dp(1)
+
+        MDBoxLayout:
+            id: row
+            orientation: "horizontal"
+            size_hint: None, None
+            # compute width from children widths and give some gap (dp(4))
+            width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+            height: max(label1.texture_size[1], label2.texture_size[1])
+            spacing: dp(0)
+
+            MDLabel:
+                id: label1
+                text: "ENTER"
+                theme_text_color: "Custom"
+                text_color: 0.18, 0.56, 0.93, 1
+                font_style: "H4"
+                font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+
+            MDLabel:
+                id: label2
+                text: "your informations"
+                theme_text_color: "Custom"
+                text_color: 1, 0.84, 0, 1
+                font_style: "H6"
+                font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+                pos_hint: {"center_y": 0.4}  # ⬆ raises label2 a bit
+
+    Image:
+        source: "assets/p2.png"
+        pos_hint: {"center_x": 0.38, "center_y": 0.7}
+        size_hint: None, None
+        size: dp(250), dp(250)
+
+    MDTextField:
+        id: name_field
+        hint_text: "Name"
+        mode: 'fill'
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        size_hint: 0.8, None
+        height: "30dp"
+
+    MDTextField:
+        id: age_field
+        hint_text: "Age"
+        mode: 'fill'
+        pos_hint: {"center_x": 0.5, "center_y": 0.4}
+        size_hint: 0.8, None
+        height: "30dp"
+        line_color_focus: 1, 0.84, 0, 1
+        text_color_focus: 1, 0.84, 0, 1
+        cursor_color: 1, 0.84, 0, 1
+        hint_text_color_focus: 1, 0.84, 0, 1
+        input_filter: 'int'
+        
+        
+       
+        
+
+
+    MDLabel:
+        text: "Enter your gender"
+        pos_hint: {"center_x": 0.75, "center_y": 0.32}
+        theme_text_color: "Custom"
+        text_color: 0, 0, 0, 1
+        font_style: "H6"
+        font_name: 'assets/AS.ttf'
+        bold: True
+
+
+    MDIconButton:
+        id: male_btn
+        icon: 'face-man' 
+        pos_hint: {"center_x": 0.35, "center_y": 0.25}
+        md_bg_color:  app.male_color
+        on_release: app.set_gender("male")
+
+    
+        
+
+
+    MDIconButton:
+        id: female_btn
+        icon: 'face-woman' 
+        pos_hint: {"center_x": 0.65, "center_y": 0.25}
+        md_bg_color:  app.female_color
+        on_release: app.set_gender("female")
+        
+
+    
+
+    MDFillRoundFlatButton:
+        text: "Continue"
+        pos_hint: {"center_x": 0.5, "center_y": 0.1}
+        md_bg_color: 0.18, 0.56, 0.93, 1
+        text_color: 1, 1, 1, 1
+        font_name: 'assets/AS.ttf'
+        
+        on_release: app.check_and_continue()
+<ImageButton>:
+    allow_stretch: True
+    keep_ratio: True
+
+<MainScreen>:
+    name: "main"
+    md_bg_color: 1, 1, 1, 1
+    
+
+    MDBottomNavigation:
+
+        MDBottomNavigationItem:
+            name: "home"
+            text: "Home"
+            icon: "home"
+            md_bg_color: 1, 1, 1, 1
+
+            
+                    
+
+                    
+
+            
+                
+                
+
+            MDBoxLayout:
+                orientation: "vertical"  
+                spacing: 0
+                padding: 0  
+                
+
+                #:import dp kivy.metrics.dp
+
+                AnchorLayout:
+                    # center the whole row on the screen (change center_y as needed)
+                    anchor_x: "left"      # stick horizontally to the left
+                    anchor_y: "top"       # optional (top of screen)
+                    padding: dp(1)
+
+                    MDBoxLayout:
+                        id: row
+                        orientation: "horizontal"
+                        size_hint: None, None
+                        # compute width from children widths and give some gap (dp(4))
+                        width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                        height: max(label1.texture_size[1], label2.texture_size[1])
+                        spacing: dp(0)
+
+                        MDLabel:
+                            id: label1
+                            text: "START"
+                            theme_text_color: "Custom"
+                            text_color: 0.18, 0.56, 0.93, 1
+                            font_style: "H4"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+
+                        MDLabel:
+                            id: label2
+                            text: "learning"
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.84, 0, 1
+                            font_style: "H6"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+                            pos_hint: {"center_y": 0.4}  # ⬆ raises label2 a bit
+
+
+                    AnchorLayout:
+                        anchor_x: "center"
+                        anchor_y: "top"  # stick to top
+                        padding: dp(10)
+
+
+
+                        
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            size_hint_y: None
+                            height: self.minimum_height  # ensures images stack naturally
+                            spacing: dp(40)
+                            pos_hint: {"center_x": 0.5}
+                            Widget:
+                                size_hint_y: None
+                                height: dp(1)
+                            
+                            RelativeLayout:
+                                
+
+                                size_hint: 1, None
+                                size: dp(300), dp(100)
+                                Image:
+                                    source: "assets/field.png"
+                                    allow_stretch: True
+                                    keep_ratio: False
+                                    size_hint: 1, 1
+                                    
+
+                                MDFillRoundFlatButton:
+                                    text: "  Your Progress  "
+                                    
+                                    md_bg_color: 1, 0.84, 0, 1
+                                    text_color: 0, 0, 0, 1
+                                    font_name: 'assets/AS.ttf'
+                                    size_hint: None, 0.01
+                                    pos_hint: {"right": 0.45, "top": 0.5}
+                                    on_release: app.root.get_screen("main").children[0].switch_tab("profile")
+
+                                MDLabel:
+                                    id: welcome_label
+                                    text: "Welcome"
+                                    theme_text_color: "Custom"
+                                    text_color: 1, 1, 1, 1
+                                    font_style: "H6"
+                                    font_name: "assets/AS.ttf"
+                                    bold: True
+                                    size_hint: None, None
+                                    size: dp(150), dp(40)      # width and height
+                                    text_size: None, None
+                                    pos_hint: {"right": 0.55, "top":  0.95}
+                                    
+                            RelativeLayout:
+                                
+
+                                size_hint: 1, None
+                                size: dp(300), dp(100)
+                                Image:
+                                    source: "assets/field.png"
+                                    allow_stretch: True
+                                    keep_ratio: False
+                                    size_hint: 1, 1
+                                    
+                                MDLabel:
+                                    text: "Discover New Skill"
+                                    theme_text_color: "Custom"
+                                    text_color: 1, 1, 1, 1
+                                    font_style: "H6"
+                                    font_name: "assets/AS.ttf"
+                                    bold: True
+                                    size_hint: None, None
+                                    size: dp(150), dp(40)      # width and height
+                                    text_size: None, None
+                                    pos_hint: {"right": 0.53, "top":  0.95}
+                                MDFillRoundFlatButton:
+                                    text: " Start Learning  "
+                                    
+                                    md_bg_color: 1, 0.84, 0, 1
+                                    text_color: 0, 0, 0, 1
+                                    font_name: 'assets/AS.ttf'
+                                    size_hint: None, 0.01
+                                    pos_hint: {"right": 0.45, "top": 0.5}
+                                    on_release: app.root.get_screen("main").children[0].switch_tab("skills")
+                            RelativeLayout:
+                                
+
+                                size_hint: 1, None
+                                size: dp(300), dp(100)
+                                Image:
+                                    source: "assets/field.png"
+                                    allow_stretch: True
+                                    keep_ratio: False
+                                    size_hint: 1, 1
+
+                                MDLabel:
+                                    id: last_skill_label
+                                    text: ""
+                                    theme_text_color: "Custom"
+                                    text_color: 1, 1, 1, 1
+                                    font_style: "Body1"
+                                    font_name: "assets/AS.ttf"
+                                    bold: True
+                                    size_hint: None, None
+                                    size: dp(150), dp(40)      # width and height
+                                    text_size: None, None
+                                    pos_hint: {"right": 0.62, "top":  0.95}
+                                    halign: "left"
+
+                                MDFillRoundFlatButton:
+                                    text: "Continue Learning"
+                                    
+                                    md_bg_color: 1, 0.84, 0, 1
+                                    text_color: 0, 0, 0, 1
+                                    font_name: 'assets/AS.ttf'
+                                    size_hint: None, 0.01
+                                    pos_hint: {"right": 0.5, "top": 0.5}
+                                    on_release: app.continue_learning()
+
+                                
+
+                
+
+            
+
+                
+
+                
+
+                
+
+                
+
+
+            
+
+        MDBottomNavigationItem:
+            name: "skills"
+            text: "Skills"
+            icon: "school"
+
+            
+            MDBoxLayout:
+                orientation: "vertical"  
+                spacing: 0
+                padding: 0  
+                
+
+                #:import dp kivy.metrics.dp
+
+                AnchorLayout:
+                    # center the whole row on the screen (change center_y as needed)
+                    anchor_x: "left"      # stick horizontally to the left
+                    anchor_y: "top"       # optional (top of screen)
+                    padding: dp(1)
+
+                    MDBoxLayout:
+                        id: row
+                        orientation: "horizontal"
+                        size_hint: None, None
+                        # compute width from children widths and give some gap (dp(4))
+                        width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                        height: max(label1.texture_size[1], label2.texture_size[1])
+                        spacing: dp(0)
+
+                        MDLabel:
+                            id: label1
+                            text: "SKILLS"
+                            theme_text_color: "Custom"
+                            text_color: 0.18, 0.56, 0.93, 1
+                            font_style: "H4"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+
+                        MDLabel:
+                            id: label2
+                            text: "Overview"
+                            theme_text_color: "Custom"
+                            text_color: 1, 0.84, 0, 1
+                            font_style: "H6"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+                            pos_hint: {"center_y": 0.4}  # ⬆ raises label2 a bit
+
+                    ScrollView:
+                        size_hint: 1, 1
+                        do_scroll_x: False
+                        pos_hint: {"y": -0.1} 
+
+                        MDList:
+                            id: floor_list
+                            size_hint_x: 1  
+                            adaptive_height: True
+                            AnchorLayout:
+                                anchor_x: "center"
+                                anchor_y: "top"  # stick to top
+                                padding: dp(10)
+
+
+
+                                
+                                MDBoxLayout:
+                                    orientation: "vertical"
+                                    size_hint_y: None
+                                    height: self.minimum_height  # ensures images stack naturally
+                                    spacing: dp(30)
+                                    pos_hint: {"center_x": 0.5}
+                                    Widget:
+                                        size_hint_y: None
+                                        height: dp(20)
+                                    
+                                    RelativeLayout:
+                                        
+
+                                        size_hint: 1, None
+                                        size: dp(300), dp(100)
+                                        Image:
+                                            source: "assets/Sbutton1.png"
+                                            allow_stretch: True
+                                            keep_ratio: False
+                                            size_hint: 1, 1
+
+                                        Button:
+                                            background_normal: ""  # make it transparent
+                                            background_down: ""    # keep same on click
+                                            size_hint: 1, 1
+                                            background_color: 0, 0, 0, 0
+                                            on_release: 
+                                                app.save_last_skill("L1")
+                                                app.root.current = "L1"
+
+                                        MDLabel:
+                                            text: "LEADERSHIP"
+                                            theme_text_color: "Custom"
+                                            text_color: 0.3, 0.8, 0.4, 1
+                                            font_style: "H4"
+                                            font_name: "assets/AS.ttf"
+                                            bold: True
+                                            size_hint: None, None
+                                            size: self.texture_size
+                                            text_size: None, None   
+                                            pos_hint: {"center_y": 0.55,"center_x": 0.5}
+
+                                        MDProgressBar:
+                                            id: leadership_progress
+                                            value: 60              
+                                            color: 0.3, 0.8, 0.4, 1  
+                                            size_hint: None, None
+                                            height: dp(8)
+                                            width: dp(250)
+                                            pos_hint: {"center_y": 0.22,"center_x": 0.5}  
+
+                                    RelativeLayout:
+                                        
+
+                                        size_hint: 1, None
+                                        size: dp(300), dp(100)
+                                        Image:
+                                            source: "assets/Sbutton2.png"
+                                            allow_stretch: True
+                                            keep_ratio: False
+                                            size_hint: 1, 1
+                                        Button:
+                                            background_normal: ""  # make it transparent
+                                            background_down: ""    # keep same on click
+                                            size_hint: 1, 1
+                                            background_color: 0, 0, 0, 0
+                                            on_release: 
+                                                app.save_last_skill("Cm1")
+                                                app.root.current = "Cm1"
+
+                                        MDLabel:
+                                            text: "COMMUNICATION"
+                                            theme_text_color: "Custom"
+                                            text_color: 1, 0.4, 0.6, 1
+                                            font_style: "H5"
+                                            font_name: "assets/AS.ttf"
+                                            bold: True
+                                            size_hint: None, None
+                                            size: self.texture_size
+                                            text_size: None, None   
+                                            pos_hint: {"center_y": 0.55,"center_x": 0.5} 
+
+                                        MDProgressBar:
+                                            id: communication_progress
+                                            value: 60              
+                                            color: 1, 0.4, 0.6, 1 
+                                            size_hint: None, None
+                                            height: dp(8)
+                                            width: dp(250)
+                                            pos_hint: {"center_y": 0.22,"center_x": 0.5} 
+
+                                    RelativeLayout:
+                                        
+
+                                        size_hint: 1, None
+                                        size: dp(300), dp(100)
+                                        Image:
+                                            source: "assets/Sbutton3.png"
+                                            allow_stretch: True
+                                            keep_ratio: False
+                                            size_hint: 1, 1
+                                        Button:
+                                            background_normal: ""  # make it transparent
+                                            background_down: ""    # keep same on click
+                                            size_hint: 1, 1
+                                            background_color: 0, 0, 0, 0
+                                            on_release:
+                                                app.save_last_skill("Ct1")
+                                                app.root.current = "Ct1"
+
+                                        MDLabel:
+                                            text: "CRITICAL THINKING"
+                                            theme_text_color: "Custom"
+                                            text_color: 0.2, 0.6, 1, 1
+                                            font_style: "H5"
+                                            font_name: "assets/AS.ttf"
+                                            bold: True
+                                            size_hint: None, None
+                                            size: self.texture_size
+                                            text_size: None, None   
+                                            pos_hint: {"center_y": 0.55,"center_x": 0.5}
+
+                                        MDProgressBar:
+                                            id: critical_progress
+                                            value: 60              
+                                            color: 0.2, 0.6, 1, 1
+                                            size_hint: None, None
+                                            height: dp(8)
+                                            width: dp(250)
+                                            pos_hint: {"center_y": 0.22,"center_x": 0.5} 
+
+                                        
+
+                                        
+
+                                        
+
+                                    RelativeLayout:
+                                        
+
+                                        size_hint: 1, None
+                                        size: dp(300), dp(100)
+                                        Image:
+                                            source: "assets/Sbutton4.png"
+                                            allow_stretch: True
+                                            keep_ratio: False
+                                            size_hint: 1, 1
+                                        Button:
+                                            background_normal: ""  # make it transparent
+                                            background_down: ""    # keep same on click
+                                            size_hint: 1, 1
+                                            background_color: 0, 0, 0, 0
+                                            on_release:
+                                                app.save_last_skill("Cr1")
+                                                app.root.current = "Cr1"
+
+                                        MDLabel:
+                                            text: "CREATIVITY"
+                                            theme_text_color: "Custom"
+                                            text_color: 1, 0.6, 0.2, 1
+                                            font_style: "H4"
+                                            font_name: "assets/AS.ttf"
+                                            bold: True
+                                            size_hint: None, None
+                                            size: self.texture_size
+                                            text_size: None, None   
+                                            pos_hint: {"center_y": 0.55,"center_x": 0.5}
+
+                                        MDProgressBar:
+                                            id: creativity_progress
+                                            value: 60              
+                                            color: 1, 0.6, 0.2, 1
+                                            size_hint: None, None
+                                            height: dp(8)
+                                            width: dp(250)
+                                            pos_hint: {"center_y": 0.22,"center_x": 0.5} 
+
+                    
+            
+
+        MDBottomNavigationItem:
+            name: "options"
+            text: "Options"
+            icon: "cog"
+
+
+            ScrollView:
+                size_hint: 1, 1
+                do_scroll_x: False
+                pos_hint: {"y": -0.1} 
+
+                MDList:
+                    id: floor_list
+                    size_hint_x: 1  
+                    adaptive_height: True
+
+                    OneLineIconListItem:
+                        text: "Edit your account"
+                        on_release: app.root.current = "accedit"
+                        IconLeftWidget:
+                            icon: "account-edit"
+
+                    TwoLineIconListItem:
+                        text: "Language"
+                        secondary_text: "English"
+                        on_release: app.open_language_menu(self)
+                        IconLeftWidget:
+                            icon: "translate-variant"
+
+                    TwoLineIconListItem:
+                        id: notf
+                        text: "notifications"
+                        secondary_text: "on"
+                        on_release: app.open_notf_menu(self)
+                        IconLeftWidget:
+                            icon: "bell"
+
+                    TwoLineIconListItem:
+                        id: theme_item
+                        text: "Theme"
+                        secondary_text: "Light"
+                        on_release: app.open_theme_menu(self)
+                        IconLeftWidget:
+                            icon: "invert-colors"
+
+                        
+
+                    OneLineIconListItem:
+                        text: "About the app"
+                        on_release: app.root.current = "AboutScreen"
+                        IconLeftWidget:
+                            icon: "information-outline"
+
+
+            MDBoxLayout:
+                orientation: "vertical"  
+                spacing: 0
+                padding: 0 
+                #:import dp kivy.metrics.dp
+
+                AnchorLayout:
+                    # center the whole row on the screen (change center_y as needed)
+                    anchor_x: "center"     # stick horizontally to the left
+                    anchor_y: "top"       # optional (top of screen)
+                    padding: dp(1)
+                    
+                    
+                    MDBoxLayout:
+                        id: row
+                        orientation: "vertical"
+                        size_hint: None, None
+                        # compute width from children widths and give some gap (dp(4))
+                        #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                        #height: max(label1.texture_size[1], label2.texture_size[1])
+                        spacing: dp(0)
+
+                        
+                        
+                        
+                        MDLabel:
+                            text: "OPTIONS"
+                            theme_text_color: "Custom"
+                            text_color: 0.18, 0.56, 0.93, 1
+                            font_style: "H4"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+                            # ⬆ raises label2 a bit
+                            halign: "center"
+                            #valign: "top"
+                            pos_hint: {"center_x": 0.5, "y": 0.8}
+
+                            
+                                    
+
+
+
+
+        MDBottomNavigationItem:
+            name: "profile"
+            text: "Profile"
+            icon: "account"
+
+            
+
+            MDBoxLayout:
+                orientation: "vertical"  
+                spacing: 0
+                padding: 0 
+                #:import dp kivy.metrics.dp
+
+                AnchorLayout:
+                    # center the whole row on the screen (change center_y as needed)
+                    anchor_x: "center"     # stick horizontally to the left
+                    anchor_y: "top"       # optional (top of screen)
+                    padding: dp(1)
+                    
+                    
+                    MDBoxLayout:
+                        id: row
+                        orientation: "vertical"
+                        size_hint: None, None
+                        # compute width from children widths and give some gap (dp(4))
+                        #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                        #height: max(label1.texture_size[1], label2.texture_size[1])
+                        spacing: dp(0)
+
+                        
+                        
+                        
+                        MDLabel:
+                            text: "PROFILE"
+                            theme_text_color: "Custom"
+                            text_color: 0.18, 0.56, 0.93, 1
+                            font_style: "H4"
+                            font_name: "assets/AS.ttf"
+                            bold: True
+                            size_hint: None, None
+                            size: self.texture_size
+                            text_size: None, None   # <- prevent wrapping
+                            # ⬆ raises label2 a bit
+                            halign: "center"
+                            #valign: "top"
+                            pos_hint: {"center_x": 0.5, "y": 0.8}
+                            
+
+                    
+            MDBoxLayout:
+                orientation: "vertical"
+                  # ensures images stack naturally
+                #spacing: dp(20)
+                pos_hint: {"center_x": 0.5,"center_y": 0.75}
+                size_hint: 1,1
+                
+                Image:
+                    source: "assets/profile.png"
+                    
+
+            MDLabel:
+                id: name_value 
+                text: ""
+                theme_text_color: "Custom"
+                text_color: 0,0,0, 1
+                font_style: "H4"
+                #font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+                # ⬆ raises label2 a bit
+                halign: "center"
+                #valign: "top"
+                pos_hint: {"center_x": 0.5,"center_y": 0.56}
+
+
+
+
+            
+            RelativeLayout:
+                Image:
+                    source: "assets/Pfield.png"
+                    size_hint: None, None
+                    size: dp(150), dp(150)
+                    pos_hint: {"center_x": 0.75,"center_y": 0.4}
+                MDLabel:
+                    text: "Age"
+                    theme_text_color: "Custom"
+                    text_color: 0.259, 0.259, 0.259, 0.85
+                    font_style: "H6"
+                    #font_name: "assets/AS.ttf"
+                    bold: False
+                    size_hint: None, None
+                    #size: self.texture_size
+                    #text_size: None, None   
+                    pos_hint: {"center_x": 0.75,"center_y": 0.45}
+                    halign: "center" 
+                MDLabel:
+                    id: age_value
+                    text: ""
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    halign: "center"
+                    pos_hint: {"center_x": 0.75,"center_y": 0.37}
+
+
+            RelativeLayout:
+                Image:
+                    source: "assets/Pfield.png"
+                    size_hint: None, None
+                    size: dp(150), dp(150)
+                    pos_hint: {"center_x": 0.25,"center_y": 0.2}
+
+                MDLabel:
+                    text: "progress"
+                    theme_text_color: "Custom"
+                    text_color: 0.259, 0.259, 0.259, 0.85
+                    font_style: "H6"
+                    #font_name: "assets/AS.ttf"
+                    bold: False
+                    size_hint: None, None
+                    #size: self.texture_size
+                    text_size: 150, None  
+                    pos_hint: {"center_x": 0.25,"center_y": 0.257}
+                    halign: "center" 
+                MDLabel:
+                    id: total_progress_label
+                    text: "0%"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    halign: "center"
+                    pos_hint: {"center_x": 0.25,"center_y": 0.177}
+            RelativeLayout:
+                Image:
+                    source: "assets/Pfield.png"
+                    size_hint: None, None
+                    size: dp(150), dp(150)
+                    pos_hint: {"center_x": 0.75,"center_y": 0.2}
+                MDLabel:
+                    text: "completed skills"
+                    theme_text_color: "Custom"
+                    text_color: 0.259, 0.259, 0.259, 0.85
+                    font_style: "Subtitle1"
+                    #font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    #size: self.texture_size
+                    text_size: 350, None 
+                    halign: "center" 
+                    pos_hint: {"center_x": 0.75,"center_y": 0.254}
+                MDLabel:
+                    id: completed_skills_label
+                    text: "0 / 4"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    halign: "center"
+                    pos_hint: {"center_x": 0.75,"center_y": 0.177}
+
+    
+            RelativeLayout:
+                Image:
+                    source: "assets/Pfield.png"
+                    size_hint: None, None
+                    size: dp(150), dp(150)
+                    pos_hint: {"center_x": 0.25,"center_y": 0.4}
+                MDLabel:
+                    text: "Gender"
+                    theme_text_color: "Custom"
+                    text_color: 0.259, 0.259, 0.259, 0.85
+                    font_style: "H6"
+                    #font_name: "assets/AS.ttf"
+                    bold: False
+                    size_hint: None, None
+                    #size: self.texture_size
+                    text_size: None, None   
+                    pos_hint: {"center_x": 0.25,"center_y": 0.45}
+                    halign: "center" 
+                MDLabel:
+                    id: gender_value
+                    text: ""
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    pos_hint: {"center_x": 0.25,"center_y": 0.37}
+                    halign: "center"
+
+<AccEditScreen>:
+    name: "accedit"
+    md_bg_color: 1, 1, 1, 1
+
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "MODIFY YOUR PROFILE"
+                    theme_text_color: "Custom"
+                    text_color: 0.18, 0.56, 0.93, 1
+                    font_style: "H5"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.8}
+    Image:
+        source: "assets/f1.png"
+        pos_hint: {"center_x": 0.5, "center_y": 0.7}
+        size_hint: None, None
+        size: dp(250), dp(250)
+
+    MDTextField:
+        id: edit_name_field
+        hint_text: "Name"
+        mode: 'fill'
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        size_hint: 0.8, None
+        height: "30dp"
+
+    MDTextField:
+        id: edit_age_field
+        hint_text: "Age"
+        mode: 'fill'
+        pos_hint: {"center_x": 0.5, "center_y": 0.38}
+        size_hint: 0.8, None
+        height: "30dp"
+        line_color_focus: 1, 0.84, 0, 1
+        text_color_focus: 1, 0.84, 0, 1
+        cursor_color: 1, 0.84, 0, 1
+        hint_text_color_focus: 1, 0.84, 0, 1
+        input_filter: 'int'
+
+
+    MDFillRoundFlatButton:
+        text: "SAVE"
+        pos_hint: {"center_x": 0.65, "center_y": 0.18}
+        md_bg_color: 0.18, 0.56, 0.93, 1
+        text_color: 1, 1, 1, 1
+        on_release: app.save_account_changes()
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.28, None)  # 80% width of parent
+        height: dp(100)
+
+    MDFillRoundFlatButton:
+        text: "CANCEL"
+        pos_hint: {"center_x": 0.35, "center_y": 0.18}
+        md_bg_color: 1, 0.84, 0, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.28, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("main", "right")
+
+    MDFillRoundFlatButton:
+        text: "LOG OUT"
+        pos_hint: {"center_x": 0.5, "center_y": 0.11}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.56, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.logout_user()
+
+
+
+<AboutScreen>:  
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+            id: floor_list
+            size_hint_x: 1  
+            adaptive_height: True
+
+            OneLineListItem:
+                text: "SOCIAL MEDIA"
+                bold: True
+
+            OneLineIconListItem:
+                text: "Bright Valley"
+                on_release: app.open_website("https://www.instagram.com/bright.valley_/")
+                IconLeftWidget:
+                    icon: "instagram"
+
+            OneLineIconListItem:
+                text: "Learning valley school"
+                on_release: app.open_website("https://www.instagram.com/learning_valley_school.01/")
+                IconLeftWidget:
+                    icon: "instagram"
+
+            OneLineIconListItem:
+                text: "E-Switch"
+                on_release: app.open_website("https://www.instagram.com/eswit.ch/")
+                IconLeftWidget:
+                    icon: "instagram"
+                
+
+            OneLineListItem:
+                text: "OUR GROUP"
+                bold: True
+                
+            
+            TwoLineIconListItem:
+                text: "mouaad_bns"
+                secondary_text: "Programmer"
+                on_release: app.open_website("https://www.instagram.com/mo3ad_bns/")
+                IconLeftWidget:
+                    icon: "instagram"
+
+            TwoLineIconListItem:
+                text: "sokona_lw"
+                secondary_text: "Designer"
+                on_release: app.open_website("https://www.instagram.com/sokona_lw/")
+                IconLeftWidget:
+                    icon: "instagram"
+            TwoLineIconListItem:
+                text: "im_adam_org"
+                secondary_text: "Designer"
+                on_release: app.open_website("https://www.instagram.com/im_adam_org/")
+                IconLeftWidget:
+                    icon: "instagram"
+
+            TwoLineIconListItem:
+                text: "yahia0601"
+                secondary_text: "Community Manager"
+                on_release: app.open_website("https://www.instagram.com/yahia0601/")
+                IconLeftWidget:
+                    icon: "instagram"
+
+            
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.5, "center_y": 0.13}
+        md_bg_color: 1, 0.84, 0, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("main", "right")
+
+            
+
+                
+
+            
+
+
+<L1>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "LEADERSHIP"
+                    theme_text_color: "Custom"
+                    text_color: 0.3, 0.8, 0.4, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.9}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(20)
+        pos_hint: {"center_x": 0.5, "center_y": 0.6}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+        Image:
+            source: "assets/dl.png"
+            size_hint: None, None
+            size: dp(200), dp(200)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+
+        MDLabel:
+            text: "Leadership is the ability to guide, influence and motivate others toward achieving a shared goal It involves decision-making, clear communication, accountability, and the ability to inspire confidence and co-operation within a group. A true leader sets an example through actions, integrity, and empathy."
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0, 0, 0, 1
+            font_style: "Body1"
+            size_hint_y: None
+            height: self.texture_size[1]
+            font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.13}
+        md_bg_color: 0.3, 0.8, 0.4, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.mark_lesson_completed("L1", "leadership")
+            app.change_screen("L2", "left")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.13}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.change_screen("main", "right")
+            
+
+
+
+        
+<L2>:
+
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "LEADERSHIP NEEDS"
+                    theme_text_color: "Custom"
+                    text_color: 0.3, 0.8, 0.4, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.8}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(8)
+        padding: dp(5)
+        pos_hint: {"center_x": 0.5, "center_y": 0.52}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+     
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "VISION"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Seeing the bigger picture and setting clear goals"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Communication"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Sharing ideas clearly and listening to feedback"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Responsibility"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Taking ownership of both success and mistakes"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Motivation"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Inspiring others to stay committed and enthusiastic"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Integrity"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Acting honestly and ethically at all times"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        
+            
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height 
+            MDLabel:
+                text: "Adaptability"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Adjusting strategies to suit different people or situations"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.08}
+        md_bg_color: 0.3, 0.8, 0.4, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.change_screen("L3", "left")
+            app.mark_lesson_completed("L2", "leadership")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.08}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("L1", "right")
+
+<L3>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                
+
+
+
+
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+
+            size_hint_y: None
+            adaptive_height: True
+
+             
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(5)
+                pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                size_hint: 0.95, None
+                height: self.minimum_height
+
+                MDLabel:
+                    text: "TYPES OF LEADERSHIP"
+                    theme_text_color: "Custom"
+                    text_color: 0.3, 0.8, 0.4, 1
+                    font_style: "H5"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5} 
+
+            
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Autocratic"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "The leader makes decisions alone and expects others to follow"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Democratic"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "The leader involves the team in decision-making"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Laissez-faire"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "The leader gives freedom and minimal interferences"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Transformational"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "The leader inspires change and growth"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Servant Leadership"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "The leader focuses on serving and supporting others first"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDLabel:
+                    text: "Common Obstacles in Leadership"
+                    theme_text_color: "Custom"
+                    text_color: 0.3, 0.8, 0.4, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "A. Lack of confidence"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "B. Being afraid to fail"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "C. Poor communication"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "D. Difficulty delegating tasks"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+
+                    MDLabel:
+                        text: "E. Ignoring team feedback"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+
+                    MDLabel:
+                        text: "F. Letting emotions influence decisions"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: ""
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    MDFillRoundFlatButton:
+                        text: "BACK"
+                        pos_hint: {"center_x": 0.25, "center_y": 0.05}
+                        md_bg_color: "red"
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: app.change_screen("L2", "right")
+                    MDFillRoundFlatButton:
+                        text: "NEXT"
+                        pos_hint: {"center_x": 0.75, "center_y": 0.05}
+                        md_bg_color: 0.3, 0.8, 0.4, 1
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: 
+                            app.mark_lesson_completed("L3", "leadership")
+                            app.change_screen("L4", "left")
+
+                    
+
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                    
+<L4>:
+    on_pre_enter: app.load_quiz("leadership")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "10dp"
+        padding: "10dp"
+
+        ScrollView:
+            MDBoxLayout:
+                id: quiz_container
+                orientation: "vertical"
+                spacing: "15dp"
+                size_hint_y: None
+                height: self.minimum_height
+
+        MDRaisedButton:
+            text: "Submit Quiz"
+            size_hint_x: None
+            width: dp(200)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.finish_quiz("leadership")
+
+
+
+
+
+
+<Cm1>:
+
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "COMMUNICATION"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.4, 0.6, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.9}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(20)
+        pos_hint: {"center_x": 0.5, "center_y": 0.55}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+        Image:
+            source: "assets/cd.png"
+            size_hint: None, None
+            size: dp(200), dp(200)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+
+        MDLabel:
+            text: "Communication is the process of exchanging information, ideas, thoughts, feelings, or messages between individuals or groups through various mediums such as speech, writing, visuals, gestures, or technology. It includes both sending and receiving messages effectively and is essential for understanding and connection"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0, 0, 0, 1
+            font_style: "Body1"
+            size_hint_y: None
+            height: self.texture_size[1]
+            font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.13}
+        md_bg_color: 1, 0.4, 0.6, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.mark_lesson_completed("Cm1", "communication")
+            app.change_screen("Cm2", "left")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.13}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("main", "right")
+
+<Cm2>:
+
+
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "Key Elements"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.4, 0.6, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.8}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(8)
+        padding: dp(5)
+        pos_hint: {"center_x": 0.5, "center_y": 0.52}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+     
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Sender"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "The person who creates and sends the message"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Message"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "The content being shared"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Channel"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "The used way to delever the message (spoken, written, visual, etc…)"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Receiver"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "The person who interprets the message"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "Feedback"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "The reaction or response from the receiver"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+        
+            
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height 
+            MDLabel:
+                text: "Noise"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "H6"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+            MDLabel:
+                text: "Anything that interferes with message clarity (language, emotions, environment, etc…)"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                #font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.08}
+        md_bg_color: 1, 0.4, 0.6, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.mark_lesson_completed("Cm2", "communication")
+            app.change_screen("Cm3", "left")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.08}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("Cm1", "right")
+
+<Cm3>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                
+
+
+
+
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+
+            size_hint_y: None
+            adaptive_height: True
+
+             
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(5)
+                pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                size_hint: 0.95, None
+                height: self.minimum_height
+
+                MDLabel:
+                    text: "Types of Communication"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.4, 0.6, 1
+                    font_style: "H5"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5} 
+
+            
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Verbal"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Speaking or using words to convey messages"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Non-verbal"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Body language, facial expressions, gestures"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Written"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Emails, notes, reports or text messages"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Visual"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Images, symbols, charts and visual aids"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+
+                MDLabel:
+                    text: "Types of Communicators"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.4, 0.6, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Dominant (Director)"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Task-focused, decisive, direct"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Inspiring (Socializer)"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "People-oriented, energetic, and expressive"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                    
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Cautious (Thinker)"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Detail-oriented, logical, prefers structure"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Supportive (Empathizer)"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Patient, calm, and harmony-seeking"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDLabel:
+                    text: "Common Barriers / Obstacles"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.4, 0.6, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Language barriers"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "languages or vocabulary levels"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Cultural barriers"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Misunderstandings of norms or gestures"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                    
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Psychological barriers"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Stress, emotions, or biases"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Technological barriers"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Poor connectivity or unclear digital communication"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Physical barriers"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Noise or distance blocking clear exchange"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: ""
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    
+                    MDFillRoundFlatButton:
+                        text: "BACK"
+                        pos_hint: {"center_x": 0.25, "center_y": 0.05}
+                        md_bg_color: "red"
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.2, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: app.change_screen("Cm2", "right")
+                    MDFillRoundFlatButton:
+                        text: "NEXT"
+                        pos_hint: {"center_x": 0.75, "center_y": 0.05}
+                        md_bg_color: 1, 0.4, 0.6, 1
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.2, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: 
+                            app.mark_lesson_completed("Cm3", "communication")
+                            app.change_screen("Cm4", "left")
+
+                    
+
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+            
+
+<Cm4>:
+    on_pre_enter: app.load_quiz("communication")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "10dp"
+        padding: "10dp"
+
+        ScrollView:
+            MDBoxLayout:
+                id: quiz_container
+                orientation: "vertical"
+                spacing: "15dp"
+                size_hint_y: None
+                height: self.minimum_height
+
+        MDRaisedButton:
+            text: "Submit Quiz"
+            size_hint_x: None
+            width: dp(200)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.finish_quiz("communication")
+
+<Ct1>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "CRITICAL THINKING"
+                    theme_text_color: "Custom"
+                    text_color: 0.2, 0.6, 1, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.9}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(20)
+        pos_hint: {"center_x": 0.5, "center_y": 0.6}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+        Image:
+            source: "assets/ctd.png"
+            size_hint: None, None
+            size: dp(200), dp(200)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+
+        MDLabel:
+            text: "Critical thinking is the process of actively and carefully analyzing information, ideas, or situations to form reasoned judgments. It involves questioning assumptions, evaluating evidence, and making logical, unbiased decisions"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0, 0, 0, 1
+            font_style: "Body1"
+            size_hint_y: None
+            height: self.texture_size[1]
+            font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.13}
+        md_bg_color: 0.2, 0.6, 1, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.mark_lesson_completed("Ct1", "critical_thinking")
+            app.change_screen("Ct2", "left")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.13}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("main", "right")
+<Ct2>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                
+
+
+
+
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+
+            size_hint_y: None
+            adaptive_height: True
+
+             
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(5)
+                pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                size_hint: 0.95, None
+                height: self.minimum_height
+
+                MDLabel:
+                    text: "Critical thinking needs"
+                    theme_text_color: "Custom"
+                    text_color: 0.2, 0.6, 1, 1
+                    font_style: "H5"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5} 
+
+            
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Analysis"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Breaking complex ideas into smaller parts"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Evaluation"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Assessing credibility and reliability of information"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Inference"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Drawing logical conclusions from evidence"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Interpretation"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Understanding and explaining meaning"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Self-Regulation"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Reflecting on one’s own biases and reasoning"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Problem-Solving"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Applying logical methods to reach sound decisions"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDLabel:
+                    text: "Types of Thinking"
+                    theme_text_color: "Custom"
+                    text_color: 0.2, 0.6, 1, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Analytical Thinking"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Examining details to understand relationships"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Creative Thinking"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Generating new or innovative ideas"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Reflective Thinking"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Evaluating past experiences for improvement"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: ""
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    MDFillRoundFlatButton:
+                        text: "BACK"
+                        pos_hint: {"center_x": 0.25, "center_y": 0.05}
+                        md_bg_color: "red"
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: app.change_screen("Ct1", "right")
+                    MDFillRoundFlatButton:
+                        text: "NEXT"
+                        pos_hint: {"center_x": 0.75, "center_y": 0.05}
+                        md_bg_color: 0.2, 0.6, 1, 1
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: 
+                            app.mark_lesson_completed("Ct2", "critical_thinking")
+                            app.change_screen("Ct3", "left")
+
+                    
+
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+
+<Ct3>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(8)
+        padding: dp(5)
+        pos_hint: {"center_x": 0.5, "center_y": 0.52}
+        size_hint: 0.95, None
+        height: self.minimum_height
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+
+            MDLabel:
+                text: "Common Obstacles"
+                theme_text_color: "Custom"
+                text_color: 0.2, 0.6, 1, 1
+                font_style: "H6"
+                font_name: "assets/AS.ttf"
+                bold: True
+                size_hint: None, None
+                size: self.texture_size
+                text_size: None, None   # <- prevent wrapping
+                # ⬆ raises label2 a bit
+                halign: "center"
+                #valign: "top"
+                pos_hint: {"center_x": 0.5}
+
+            MDLabel:
+                text: ""
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                #height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+            MDLabel:
+                text: "A. Emotional or personal bias."
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "B. Accepting information without questioning"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "C. Overgeneralization or assumptions"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+            MDLabel:
+                text: "D. Group pressure or fear of disagreements"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+
+        MDBoxLayout:
+            orientation: "vertical"
+            spacing: dp(1)
+            padding: dp(5)
+            pos_hint: {"center_x": 0.5, "center_y": 0.52}
+            size_hint: 0.95, None
+            height: self.minimum_height
+
+            MDLabel:
+                text: "E. Lack of reliable sources"
+                halign: "center"
+                theme_text_color: "Custom"
+                text_color: 0, 0, 0, 1
+                font_style: "Body1"
+                size_hint_y: None
+                height: self.texture_size[1]
+                font_name: "assets/AS.ttf"
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.08}
+        md_bg_color: 0.2, 0.6, 1, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.mark_lesson_completed("Ct3", "critical_thinking")
+            app.change_screen("Ct4", "left")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.08}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("Ct2", "right")
+<Ct4>:
+    on_pre_enter: app.load_quiz("critical_thinking")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "10dp"
+        padding: "10dp"
+
+        ScrollView:
+            MDBoxLayout:
+                id: quiz_container
+                orientation: "vertical"
+                spacing: "15dp"
+                size_hint_y: None
+                height: self.minimum_height
+
+        MDRaisedButton:
+            text: "Submit Quiz"
+            size_hint_x: None
+            width: dp(200)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.finish_quiz("critical_thinking")
+
+    
+
+
+<Cr1>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                MDLabel:
+                    text: "CREATIVITY"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.2, 1
+                    font_style: "H4"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5, "y": 0.9}
+
+
+
+
+
+    
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(20)
+        pos_hint: {"center_x": 0.5, "center_y": 0.55}
+        size_hint: 0.95, None
+        height: self.minimum_height
+
+        Image:
+            source: "assets/crd.png"
+            size_hint: None, None
+            size: dp(200), dp(200)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+            keep_ratio: True
+
+        MDLabel:
+            text: "Creativity is the ability to generate original and valuable ideas by combining existing concepts, knowledge, or materials in new and imaginative ways. It involves divergent thinking—looking at problems from different angles and developing fresh, meaningful solutions"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0, 0, 0, 1
+            font_style: "Body1"
+            size_hint_y: None
+            height: self.texture_size[1]
+            font_name: "assets/AS.ttf"
+
+    MDFillRoundFlatButton:
+        text: "NEXT"
+        pos_hint: {"center_x": 0.75, "center_y": 0.13}
+        md_bg_color: 1, 0.6, 0.2, 1
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: 
+            app.change_screen("Cr2", "left")
+            app.mark_lesson_completed("Cr1", "creativity")
+
+    MDFillRoundFlatButton:
+        text: "BACK"
+        pos_hint: {"center_x": 0.25, "center_y": 0.13}
+        md_bg_color: "red"
+        text_color: 1, 1, 1, 1
+        #on_release: app.root.current = "informations"
+        font_name: 'assets/AS.ttf'
+        size_hint: (0.4, None)  # 80% width of parent
+        height: dp(100)
+        on_release: app.change_screen("main", "right")
+
+<Cr2>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                
+
+
+
+
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+
+            size_hint_y: None
+            adaptive_height: True
+
+             
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(5)
+                pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                size_hint: 0.95, None
+                height: self.minimum_height
+
+                MDLabel:
+                    text: "Key Elements"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.2, 1
+                    font_style: "H5"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5} 
+
+            
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Curiosity"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "questions and exploring possibilities"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Imagination"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Visualizing new ideas or scenarios"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Originality"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Producing something unique and innovative"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Risk-Taking"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Trying new approaches without fear of failure"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Flexibility"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "H6"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                    MDLabel:
+                        text: "Adapting and improving ideas"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+
+                MDLabel:
+                    text: "Types of Creativity"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.2, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Artistic Creativity"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Expressing ideas through art, music, or writing"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Scientific Creativity"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Discovering new concepts or solutions in science"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                    
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Practical Creativity"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "efficient ways to solve everyday problems"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "Entrepreneurial Creativity"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                    MDLabel:
+                        text: "Turning ideas into useful products or services"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        #font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: ""
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    Widget:
+                    MDFillRoundFlatButton:
+                        text: "BACK"
+                        pos_hint: {"center_x": 0.25, "center_y": 0.05}
+                        md_bg_color: "red"
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: app.change_screen("Cr1", "right")
+
+                    Widget:
+                    MDFillRoundFlatButton:
+                        text: "NEXT"
+                        pos_hint: {"center_x": 0.75, "center_y": 0.05}
+                        md_bg_color: 1, 0.6, 0.2, 1
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: 
+                            app.mark_lesson_completed("Cr2", "creativity")
+                            app.change_screen("Cr3", "left")
+                    Widget:
+
+                    
+
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+
+    
+<Cr3>:
+    md_bg_color: 1, 1, 1, 1
+    MDBoxLayout:
+        orientation: "vertical"  
+        spacing: 0
+        padding: 0 
+        #:import dp kivy.metrics.dp
+
+        AnchorLayout:
+            # center the whole row on the screen (change center_y as needed)
+            anchor_x: "center"     # stick horizontally to the left
+            anchor_y: "top"       # optional (top of screen)
+            padding: dp(1)
+            
+            
+            MDBoxLayout:
+                id: row
+                orientation: "vertical"
+                size_hint: None, None
+                # compute width from children widths and give some gap (dp(4))
+                #width: label1.texture_size[0] + label2.texture_size[0] + dp(4)
+                #height: max(label1.texture_size[1], label2.texture_size[1])
+                spacing: dp(0)
+
+                
+                
+                
+                
+
+
+
+
+
+    ScrollView:
+        size_hint: 1, 1
+        do_scroll_x: False
+        pos_hint: {"y": -0.1} 
+
+        MDList:
+
+            size_hint_y: None
+            adaptive_height: True
+
+             
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(8)
+                padding: dp(5)
+                pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                size_hint: 0.95, None
+                height: self.minimum_height
+
+                MDLabel:
+                    text: "Common Obstacles to Creativity"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.2, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5} 
+
+            
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(5)
+                    padding: dp(0)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "A. Fear of judgment or making mistakes"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "B. Rigid thinking or resistance to new ideas"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "C. Overthinking or self-criticism"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "D. Lack of inspiration or variety in experiences"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+
+                    MDLabel:
+                        text: "E. Pressure for perfection"
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+
+
+                MDLabel:
+                    text: "The creadox method"
+                    theme_text_color: "Custom"
+                    text_color: 1, 0.6, 0.2, 1
+                    font_style: "H6"
+                    font_name: "assets/AS.ttf"
+                    bold: True
+                    size_hint: None, None
+                    size: self.texture_size
+                    text_size: None, None   # <- prevent wrapping
+                    # ⬆ raises label2 a bit
+                    halign: "center"
+                    #valign: "top"
+                    pos_hint: {"center_x": 0.5}
+
+                    
+                    
+
+                MDLabel:
+                    text: "Creadox:  When people want to develop new ideas, they most often think out of the box in the brainstorming or divergent phase. However, when it comes to convergence, people often end up picking ideas that are most familiar to them. This is called a ‘creative paradox’ or a ‘creadox’"
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+
+                Image:
+                    source: "assets/crdx.png"
+                    size_hint: None, None
+                    size: dp(250), dp(250)
+                    pos_hint: {"center_x": 0.5}
+                    allow_stretch: True
+                    keep_ratio: True
+
+                
+                
+                MDBoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(1)
+                    padding: dp(5)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.52}
+                    size_hint: 0.95, None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: ""
+                        halign: "center"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0, 0, 1
+                        font_style: "Body1"
+                        size_hint_y: None
+                        height: self.texture_size[1]
+                        font_name: "assets/AS.ttf"
+
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    Widget:
+                    MDFillRoundFlatButton:
+                        text: "BACK"
+                        pos_hint: {"center_x": 0.25, "center_y": 0.05}
+                        md_bg_color: "red"
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: app.change_screen("Cr2", "right")
+
+                    Widget:
+                    MDFillRoundFlatButton:
+                        text: "NEXT"
+                        pos_hint: {"center_x": 0.75, "center_y": 0.05}
+                        md_bg_color: 1, 0.6, 0.2, 1
+                        text_color: 1, 1, 1, 1
+                        #on_release: app.root.current = "informations"
+                        font_name: 'assets/AS.ttf'
+                        size_hint: (0.4, None)  # 80% width of parent
+                        height: dp(100)
+                        on_release: 
+                            app.mark_lesson_completed("Cr3", "creativity")
+                            app.change_screen("Cr4", "left")
+                    Widget:
+
+                    
+
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+                MDLabel:
+                    text: ""
+                    halign: "center"
+                    theme_text_color: "Custom"
+                    text_color: 0, 0, 0, 1
+                    font_style: "Body1"
+                    size_hint_y: None
+                    #height: self.texture_size[1]
+                    font_name: "assets/AS.ttf"
+
+<Cr4>:
+    on_pre_enter: app.load_quiz("creativity")
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "10dp"
+        padding: "10dp"
+
+        ScrollView:
+            MDBoxLayout:
+                id: quiz_container
+                orientation: "vertical"
+                spacing: "15dp"
+                size_hint_y: None
+                height: self.minimum_height
+
+        MDRaisedButton:
+            text: "Submit Quiz"
+            size_hint_x: None
+            width: dp(200)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.finish_quiz("creativity")
